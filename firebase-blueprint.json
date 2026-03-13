@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information and role-based data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "dealer"] },
+        "subscriptionActive": { "type": "boolean" },
+        "subscriptionStartDate": { "type": "string", "format": "date-time" },
+        "lastPostedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Discount or offer posted by a dealer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "dealerId": { "type": "string" },
+        "dealerName": { "type": "string" },
+        "dealerPhoto": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dealerId", "title", "description", "imageUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/offers/{offerId}": {
+      "schema": "Offer",
+      "description": "Collection of all offers posted by dealers."
+    }
+  }
+}

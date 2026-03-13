@@ -1,0 +1,5 @@
+{
+  "name": "OfferSnap",
+  "description": "A mobile-first platform for discounts and offers with a TikTok-style scrolling feed. Features two profile types: Clients (subscribers) and Dealers (content creators).",
+  "requestFramePermissions": []
+}
